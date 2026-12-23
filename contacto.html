@@ -87,12 +87,11 @@
       <label for="nombre">Tu nombre</label>
       <input id="nombre" name="nombre" type="text" required maxlength="120" autocomplete="name" />
 
-      <label for="email">Tu correo</label>
-      <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" />
-      <p class="ayuda">Es por donde te vamos a contestar.</p>
-
-      <label for="telefono">Tu teléfono <span class="mute">(opcional)</span></label>
+      <label for="telefono">Tu WhatsApp <span class="mute" id="telefono-opcional" hidden>(opcional)</span></label>
       <input id="telefono" name="telefono" type="tel" maxlength="40" autocomplete="tel" />
+
+      <label for="email">Tu correo <span class="mute" id="email-opcional">(opcional)</span></label>
+      <input id="email" name="email" type="email" maxlength="200" autocomplete="email" />
 
       <label for="mensaje">Contanos</label>
       <textarea id="mensaje" name="mensaje" required minlength="5" maxlength="3000"
@@ -129,7 +128,8 @@
  * probó un correo y un teléfono mal escritos y le apareció el JSON). La API
  * las sigue aplicando: sin JavaScript, el formulario anda igual que antes.
  *
- * `generar-contacto.mjs` pega este archivo adentro de `contacto.html`. La
+ * `generar-contacto.mjs` pega este archivo adentro de `contacto.html`, y la
+ * portada (`index.html`) lo carga. La
  * prueba `formulario-del-sitio.spec.ts` de la API compara cada regla con la de
  * la API sobre datos absurdos: si cambia una, tiene que cambiar la otra.
  */
@@ -192,8 +192,9 @@ var reglasDelContacto = (function () {
     nombre: function (v) {
       return texto('El nombre', v, 2, 120);
     },
+    // Vacío pasa, como en la API: si hacía falta lo dice `contacto`.
     email: function (v) {
-      return esCorreo(v)
+      return v === '' || esCorreo(v)
         ? ''
         : 'Revisá el correo: no parece una dirección válida. Por ejemplo, ana@gmail.com.';
     },
@@ -210,13 +211,47 @@ var reglasDelContacto = (function () {
     mensaje: function (v) {
       return texto('El mensaje', v, 5, 3000);
     },
+    // Por dónde se le contesta. A quien se quiere sumar, por WhatsApp; al
+    // resto, por mail (Maxi, 2026-12-23). La API pide uno de los dos.
+    // Devuelve el campo que falta y el aviso, o null si está bien.
+    contacto: function (tipo, email, telefono) {
+      if (tipo === 'SOCIO') {
+        if (telefono.replace(/\D/g, '').length >= 8) return null;
+        return {
+          campo: 'telefono',
+          aviso: telefono.trim()
+            ? 'Al teléfono le faltan números. Por ejemplo, 11 2345-6789.'
+            : 'Dejanos tu WhatsApp: es por donde te escribimos.',
+        };
+      }
+      return email.trim()
+        ? null
+        : { campo: 'email', aviso: 'Dejanos tu mail, así te podemos contestar.' };
+    },
   };
 })();
 
 if (typeof document !== 'undefined') {
   (function () {
     var form = document.getElementById('formulario-de-contacto');
-    var ids = Object.keys(reglasDelContacto);
+    // La portada usa las reglas pero tiene su propio formulario.
+    if (!form) return;
+    var ids = ['nombre', 'email', 'telefono', 'mensaje'];
+    var tipo = document.getElementById('tipo');
+
+    // Cuál es opcional depende de quién escribe.
+    function marcarOpcional() {
+      var socio = tipo.value === 'SOCIO';
+      document.getElementById('email-opcional').hidden = !socio;
+      document.getElementById('telefono-opcional').hidden = socio;
+    }
+    tipo.addEventListener('change', function () {
+      marcarOpcional();
+      ids.forEach(function (id) {
+        document.getElementById(id).setCustomValidity('');
+      });
+    });
+    marcarOpcional();
 
     // Al escribir se borra el aviso; se vuelve a mirar al mandar.
     ids.forEach(function (id) {
@@ -236,6 +271,17 @@ if (typeof document !== 'undefined') {
           campo.reportValidity();
           return;
         }
+      }
+      var falta = reglasDelContacto.contacto(
+        tipo.value,
+        document.getElementById('email').value,
+        document.getElementById('telefono').value,
+      );
+      if (falta) {
+        e.preventDefault();
+        var cual = document.getElementById(falta.campo);
+        cual.setCustomValidity(falta.aviso);
+        cual.reportValidity();
       }
     });
   })();
