@@ -13,79 +13,36 @@
 <meta property="og:title" content="Contacto — Posta" />
 <meta property="og:description" content="Escribile a Posta: si querés sumarte como socio, si necesitás un servicio o si te interesa el proyecto." />
 <meta property="og:url" content="https://postaservicios.com.ar/contacto.html" />
-<meta property="og:image" content="https://postaservicios.com.ar/img/redes/01-presentacion-hd.jpg" />
-<meta property="og:image:width" content="1440" />
-<meta property="og:image:height" content="1800" />
-<meta property="og:image:alt" content="Los seis rubros de Posta: limpieza, belleza, electricidad, albañilería, aire acondicionado y pintura" />
-<style>
-  :root {
-    --bg: #FAF6F1;
-    --card: #FFFFFF;
-    --line: #EDE0D4;
-    --ink: #1C1008;
-    --body: #5C4033;
-    --mute: #9B8070;
-    --acento: #C4622D;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--body);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.65;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
-  a { color: var(--acento); }
-  h1 { color: var(--ink); font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.02em; }
-  h2 { color: var(--ink); font-size: 1.15rem; margin: 36px 0 10px; }
-  .fecha { color: var(--mute); font-size: 0.9rem; margin-bottom: 28px; }
-  .volver { display: inline-block; padding: 10px 0; margin: -10px 0 14px; font-weight: 600; text-decoration: none; }
-  .reclamo a { display: inline-block; padding: 12px 0; margin: -12px 0; }
-  .card {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; padding: 20px; margin: 20px 0;
-  }
-  ul { padding-left: 20px; }
-  li { margin-bottom: 8px; }
-  strong { color: var(--ink); }
-  code {
-    background: rgba(196,98,45,0.08); padding: 2px 6px;
-    border-radius: 5px; font-size: 0.92em;
-  }
-</style>
-<style>
-  label { display:block; margin:16px 0 6px; color:var(--ink); font-weight:600; font-size:.95rem; }
-  input, select, textarea {
-    width:100%; padding:11px 13px; font:inherit; color:var(--body);
-    background:var(--card); border:1px solid var(--line); border-radius:10px;
-  }
-  input:focus, select:focus, textarea:focus { outline:2px solid var(--acento); outline-offset:1px; }
-  textarea { min-height:130px; resize:vertical; }
-  .ayuda { color:var(--mute); font-size:.85rem; margin:6px 0 0; }
-  .enviar {
-    margin-top:22px; width:100%; padding:14px; border:0; border-radius:12px;
-    background:var(--acento); color:#fff; font:inherit; font-weight:700;
-    font-size:1rem; cursor:pointer;
-  }
-  .enviar:hover { filter:brightness(1.07); }
-  /* La trampa para robots. Fuera de la pantalla y fuera del recorrido del
-     teclado: una persona no la ve ni la puede completar sin querer. */
-  .nada { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .ok { font-size:3rem; margin:0 0 6px; }
-</style>
+<meta property="og:image" content="https://postaservicios.com.ar/img/enlace.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Trabajos en tu barrio, a tu precio. Posta, CABA norte y Vicente López" />
+<meta name="theme-color" content="#DDEBFD" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="adentro.css" />
 </head>
-<body>
-<main class="wrap">
-  <a class="volver" href="./index.html">← Volver a Posta</a>
+<body class="p-contacto">
+<header class="barra"><div class="ancho">
+  <a class="logo" href="/"><img src="img/posta.webp" alt="">Posta</a>
+  <nav aria-label="Páginas"><a href="ayuda.html">Ayuda</a><a href="contacto.html">Contacto</a></nav>
+  <a class="btn" href="/#sumate">Sumate</a>
+</div></header>
 
-  <h1>Hablemos</h1>
-  <p class="mute">
-    Posta todavía no abrió al público. Si querés sumarte como socio, si te
-    interesa el proyecto o si tenés una consulta, escribinos acá y te
-    contestamos.
-  </p>
-
+<main>
+<div class="tapa"><div class="ancho">
+  <div>
+    <h1>Hablemos</h1>
+    <p>
+      Posta todavía no abrió al público. Si querés sumarte como socio, si te
+      interesa el proyecto o si tenés una consulta, escribinos acá y te
+      contestamos.
+    </p>
+  </div>
+  <img class="dib" src="img/electricidad.webp" alt="">
+</div></div>
+<div class="ancho cuerpo">
   <div class="card">
     <form id="formulario-de-contacto" method="POST" action="https://bankai-api-703h.onrender.com/api/v1/contacto">
       <label for="tipo">¿Quién sos?</label>
@@ -99,10 +56,10 @@
       <label for="nombre">Tu nombre</label>
       <input id="nombre" name="nombre" type="text" required maxlength="120" autocomplete="name" />
 
-      <label for="telefono">Tu WhatsApp <span class="mute" id="telefono-opcional" hidden>(opcional)</span></label>
+      <label for="telefono">Tu WhatsApp <span id="telefono-opcional" hidden>(opcional)</span></label>
       <input id="telefono" name="telefono" type="tel" maxlength="40" autocomplete="tel" />
 
-      <label for="email">Tu correo <span class="mute" id="email-opcional">(opcional)</span></label>
+      <label for="email">Tu correo <span id="email-opcional">(opcional)</span></label>
       <input id="email" name="email" type="email" maxlength="200" autocomplete="email" />
 
       <label for="mensaje">Contanos</label>
@@ -118,7 +75,7 @@
     </form>
   </div>
 
-  <p class="mute" style="margin-top:26px">
+  <p>
     También podés escribirnos directo a
     <a href="mailto:hola@postaservicios.com.ar">hola@postaservicios.com.ar</a>.
     Tus datos se usan sólo para responderte: ver la
@@ -299,7 +256,14 @@ if (typeof document !== 'undefined') {
   })();
 }
   </script>
-  <p class="mute reclamo"><a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a></p>
+</div>
 </main>
+
+<footer><div class="ancho">
+  <span class="logo"><img src="img/posta.webp" alt="">Posta</span>
+  <a href="mailto:hola@postaservicios.com.ar">hola@postaservicios.com.ar</a>
+  <a href="contacto.html">Contacto</a><a href="ayuda.html">Ayuda</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a>
+  <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a>
+</div></footer>
 </body>
 </html>
